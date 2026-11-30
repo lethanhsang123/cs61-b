@@ -175,4 +175,40 @@ Runtime: $\Theta(N)$
 
 ## SC2
 
+$$
+    for (int x = 1; x < N; x++) {
+        for(int y = 1; y < N; y++) {
+            System.out.println("amethyst");
+        }
+    }
+$$
+
+- Runtime: $\Theta(N)$
+
+## SC3
+
+$$
+    for (int x = 2; x < N; x += 2) {
+        for(int y = 1; y < 1000000; y) {
+            System.out.println("anathema");
+        }
+    }
+$$
+
+- Runtime: $\Theta(N)$
+
+## SC4
+
+$$
+    for (int x = 6; x < N; x += 6) {
+        int y = x;
+        while (y < N) {
+            y += 6;
+            System.out.println("grief");
+        }
+    }
+$$
+
+- Runtime: $\Theta(N)$
+
 # 4 Disjoint Sets
