@@ -212,3 +212,21 @@ $$
 - Runtime: $\Theta(N)$
 
 # 4 Disjoint Sets
+## (a) Assume we have nine items, represented by integers 0 through 8. All items are initially unconnected to each other. Draw the union find tree, draw its array representation after the series of connect() and find() operations, and write down the result of find() operations using WeightQuickUnion without path compression. Break ties by choosing the smaller integer to be the root.  
+- Note: find(x) returns the root of the tree for item x.
+- $connect(2, 3);$
+- $connect(1, 2);$
+- $connect(5, 7);$
+- $connect(8, 4);$
+- $connect(7, 2);$
+- $find(3);$
+- $connect(0, 6);$
+- $connect(6, 4);$
+- $connect(6, 3);$
+- find(8);
+- find(6);
+
+
+
+
+## (b) 
