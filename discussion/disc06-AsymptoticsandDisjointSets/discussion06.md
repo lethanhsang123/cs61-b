@@ -212,7 +212,7 @@ Runtime: $\Theta(N)$
 - Note: find(x) returns the root of the tree for item x.
 
 $$
-[-1, -1, -1, -1, -1, -1, -1, -1, -1]
+[-1, -1, -1, -1, -1, -1, -1, -1, -1] \\
 [ 0,  1,  2,  3,  4,  5,  6,  7,  8]
 $$
 
