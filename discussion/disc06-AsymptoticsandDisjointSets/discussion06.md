@@ -114,13 +114,11 @@ _**MULTIPLICATION COMBINES FACTORS; ADDITION IS DOMINATED BY THE FASTEST-GROWING
 A major component of asymptotic analysis is the analysis for loops. Let N be some arbitrarily large integer. Let doWork() be a function that run in $\Theta(1)$ (also known as constant time).
 Consider the below loop.
 
-$$
-\begin{aligned}
-    for (int i = 1; i < N; i++) { \\
-        doWork(); \\
-    }
-\end{aligned}
-$$
+```java
+for (int i = 1; i < N; i++) {
+    doWork();
+}
+```
 
 ## What is the asymptotic runtime in terms of N?
 
