@@ -135,15 +135,13 @@ for (int i = 1; i < N; i++) {
 
 Consider a nested for loop.
 
-$$
-\begin{aligned}
-    for(int i = 0; i < N; i ++) { \\
-        for(int j = 0; j < N; j ++) { \\
-            doWork(); \\
-        } \\
+```java
+for(int i = 0; i < N; i ++) {
+    for(int j = 0; j < N; j ++) {
+            doWork();
     }
-\end{aligned}
-$$
+}
+```
 
 ## What is the asymptotic runtime in terms of N?
 
@@ -159,45 +157,43 @@ Analyze the following loops and determine the asymptotic runtime of each using b
 
 ## SC1
 
-$$
-\begin{aligned}
-    int x = 7; \\
-    while(x < N + 14) { \\
-        System.out.println("tidal wave"); \\
-        x++; \\
-    }
-\end{aligned}
-$$
+```java
+int x = 7;
+while(x < N + 14) {
+    System.out.println("tidal wave");
+    x++;
+}
+```
 
 Runtime: $\Theta(N)$
 
 ## SC2
 
-$$
+```java
     for (int x = 1; x < N; x++) {
         for(int y = 1; y < N; y++) {
             System.out.println("amethyst");
         }
     }
-$$
+```
 
 - Runtime: $\Theta(N)$
 
 ## SC3
 
-$$
+```java
     for (int x = 2; x < N; x += 2) {
         for(int y = 1; y < 1000000; y) {
             System.out.println("anathema");
         }
     }
-$$
+```
 
 - Runtime: $\Theta(N)$
 
 ## SC4
 
-$$
+```java
     for (int x = 6; x < N; x += 6) {
         int y = x;
         while (y < N) {
@@ -205,7 +201,7 @@ $$
             System.out.println("grief");
         }
     }
-$$
+```
 
 - Runtime: $\Theta(N)$
 
@@ -281,7 +277,7 @@ $$
 
 - Note: Below is an implementation of the find function of a Disjoint Set. Given an integer val, find(val) returns the root value of the set val is in. The helper method parent(int val) returns the direct parent of val in the Disjoint Set representation. Assume that this implementation only uses QUICK UNION.
 
-$$
+```java
 public int find(int val) {
     int p = parent(val);
     if (p == -1) {
@@ -291,7 +287,7 @@ public int find(int val) {
         return root;
     }
 }
-$$
+```
 
 ## (b) If N is the number of nodes in the set, what is the runtime of find in the worst case ? Draw out the structure of the Disjoint Set representation for this worst case.
 
@@ -303,7 +299,7 @@ $$
 
 - Solution:
 
-$$
+```java
 public int find(int val) {
     int p = parent(val);
     if (p == -1) {
@@ -314,6 +310,6 @@ public int find(int val) {
         return root;
     }
 }
-$$
+```
 
 - Althought our worst case would be still be $\Theta(N)$ runtime as in the call to find(0) above. However, after one call to find(0), the structure of the disjoint set would change so subsequent calls to find would be completed in amortized $\Theta(log(N))$
