@@ -1,0 +1,65 @@
+# 1 xStep
+
+## Analyze the following loops and determine the asymptotic runtime of each using big Theta notation with respect to N. Assume that System.out.println() runs in constant time.
+
+```java
+int x = 7;
+while(x < N + 14) {
+    System.out.println("tidal wave");
+    x++;
+}
+```
+
+- Runtime: $\Theta(...)$
+
+```java
+for (int x = 1; x <  N; x ++) {
+    for (int y = 1; y < N; y ++) {
+        System.out.println("amethyst");
+    }
+}
+```
+
+- Runtime: $\Theta(...)$
+
+```java
+for (int x = 1; x < N; x *= 2) {
+    for (int y = 1; y < N; y++) {
+    System.out.println("flamewall");
+    }
+}
+```
+
+- Runrime: $\Theta(...)$
+
+```java
+for (int x = 2; x < N; x += 2) {
+    for (int y = 1; y < 1000000; y) {
+    System.out.println("anathema");
+    }
+}
+```
+
+- Runtime: $\Theta(...)$
+
+```java
+for (int x = 3; x < N * N * N; x *= 3) {
+    System.out.println("nullscapes");
+}
+```
+
+- Runtime: $\Theta(...)$
+
+```java
+for (int x = 6; x < N; x += 6) {
+    for (int y = x; y < N; y += 6) {
+    System.out.println("grief");
+    }
+}
+```
+
+- Runtime: $\Theta(...)$
+
+# 2 I am Speed
+
+# 3 Disjoint Sets
