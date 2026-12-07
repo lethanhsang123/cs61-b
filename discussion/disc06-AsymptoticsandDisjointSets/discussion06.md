@@ -212,21 +212,110 @@ $$
 - Runtime: $\Theta(N)$
 
 # 4 Disjoint Sets
-## (a) Assume we have nine items, represented by integers 0 through 8. All items are initially unconnected to each other. Draw the union find tree, draw its array representation after the series of connect() and find() operations, and write down the result of find() operations using WeightQuickUnion without path compression. Break ties by choosing the smaller integer to be the root.  
+
+## (a) Assume we have nine items, represented by integers 0 through 8. All items are initially unconnected to each other. Draw the union find tree, draw its array representation after the series of connect() and find() operations, and write down the result of find() operations using WeightQuickUnion without path compression. Break ties by choosing the smaller integer to be the root.
+
 - Note: find(x) returns the root of the tree for item x.
-- $connect(2, 3);$
-- $connect(1, 2);$
-- $connect(5, 7);$
-- $connect(8, 4);$
-- $connect(7, 2);$
-- $find(3);$
-- $connect(0, 6);$
-- $connect(6, 4);$
-- $connect(6, 3);$
-- find(8);
-- find(6);
 
+$$
+[-1, -1, -1, -1, -1, -1, -1, -1, -1]
+[ 0,  1,  2,  3,  4,  5,  6,  7,  8]
+$$
 
+- connect(2, 3);
 
+$$
+[-1, -1, -1, 2, -1, -1, -1, -1, -1]
+[ 0,  1,  2,  3,  4,  5,  6,  7,  8]
+$$
 
-## (b) 
+- connect(1, 2);
+
+$$
+[-1,  2, -1, 2, -1, -1, -1, -1, -1]
+[ 0,  1,  2, 3,  4,  5,  6,  7,  8]
+$$
+
+- connect(5, 7);
+
+$$
+[-1,  2, -1, 2, -1, -1, -1,  5, -1]
+[ 0,  1,  2, 3,  4,  5,  6,  7,  8]
+$$
+
+- connect(8, 4);
+
+$$
+[-1,  2, -1, 2, -1, -1, -1,  5,  4]
+[ 0,  1,  2, 3,  4,  5,  6,  7,  8]
+$$
+
+- connect(7, 2);
+
+$$
+[-1,  2, -1, 2, -1,  2, -1,  5,  4]
+[ 0,  1,  2, 3,  4,  5,  6,  7,  8]
+$$
+
+- $find(3) = 2 $
+
+- connect(0, 6);
+
+$$
+[-1,  2, -1, 2, -1,  2,  0,  5,  4]
+[ 0,  1,  2, 3,  4,  5,  6,  7,  8]
+$$
+
+- connect(6, 4);
+  [-1, 2, -1, 2, 0, 2, 0, 5, 4]
+  [ 0, 1, 2, 3, 4, 5, 6, 7, 8]
+
+- connect(6, 3);
+
+$$
+[ 2,  2, -1, 2,  0,  2,  0,  5,  4]
+[ 0,  1,  2, 3,  4,  5,  6,  7,  8]
+$$
+
+- $find(8) = 2 $
+
+- $find(6) = 2 $
+
+- Note: Below is an implementation of the find function of a Disjoint Set. Given an integer val, find(val) returns the root value of the set val is in. The helper method parent(int val) returns the direct parent of val in the Disjoint Set representation. Assume that this implementation only uses QUICK UNION.
+
+$$
+public int find(int val) {
+    int p = parent(val);
+    if (p == -1) {
+        return val;
+    } else {
+        int root = find(p);
+        return root;
+    }
+}
+$$
+
+## (b) If N is the number of nodes in the set, what is the runtime of find in the worst case ? Draw out the structure of the Disjoint Set representation for this worst case.
+
+- Runtime: $\Theta(N)$
+- The worst case would occur if we have to traverse up N - 1 nodes to find the root set representation as shown below for find(val).
+- If we use WEIGHTED QUICK UNION (smaller tree becomes a child of the root of the larger tree) -> $\Theta(N)$
+
+## (c) Using a function setParent(int val, int newParent), which updates the value of val's parent to newParent, modify find to achieve a faster runtime using path compression. You may add at most one line to the provided implementation.
+
+- Solution:
+
+$$
+public int find(int val) {
+    int p = parent(val);
+    if (p == -1) {
+        return val;
+    } else {
+        int root = find(p);
+        setParent(val, root); // Sets the val's parent to be the root of the set.
+        return root;
+    }
+}
+$$
+
+- Althought our worst case would be still be $\Theta(N)$ runtime as in the call to find(0) above. However, after one call to find(0), the structure of the disjoint set would change so subsequent calls to find would be completed in amortized $\Theta(log(N))$
