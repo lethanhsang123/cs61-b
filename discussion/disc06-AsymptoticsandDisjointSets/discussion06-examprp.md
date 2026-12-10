@@ -34,8 +34,10 @@ for (int x = 1; x < N; x *= 2) {
   - Express the loop using a recurrence relation:
 
 $$
-        x_{0} = 1 \
+\begin{aligned}
+        x_{0} = 1 \\
         x_{1} = 2x_{0} = 2
+\end{aligned}
 $$
 
 - Runrime: $\Theta(...)$
