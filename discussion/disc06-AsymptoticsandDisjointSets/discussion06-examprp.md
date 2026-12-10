@@ -44,6 +44,10 @@ $$
 
 The loop terminates when: $x_{k} >= N$
 -> $2^{k} >= N$
+-> $log_{2}(2^{k}) >= log_{2}(N)$
+-> $klog_{2}(2) >= log_{2}(N)$
+-> $k x 1 >= log_{2}(N)$
+-> $k >= log_{2}(N)$
 
 - Runrime: $\Theta(...)$
 
