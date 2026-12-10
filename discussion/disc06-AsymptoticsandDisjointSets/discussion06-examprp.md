@@ -10,7 +10,7 @@ while(x < N + 14) {
 }
 ```
 
-- Runtime: $\Theta(...)$
+- Runtime: $\Theta(N)$
 
 ```java
 for (int x = 1; x <  N; x ++) {
@@ -20,7 +20,7 @@ for (int x = 1; x <  N; x ++) {
 }
 ```
 
-- Runtime: $\Theta(...)$
+- Runtime: $\Theta(N^{2})$
 
 ```java
 for (int x = 1; x < N; x *= 2) {
@@ -30,6 +30,12 @@ for (int x = 1; x < N; x *= 2) {
 }
 ```
 
+- Deriving the outer loop interation count:
+  - Express the loop using a recurrence relation:
+    $$
+        x_{0} = 1
+        x_{1} = 2x_{0} = 2
+    $$
 - Runrime: $\Theta(...)$
 
 ```java
@@ -40,7 +46,7 @@ for (int x = 2; x < N; x += 2) {
 }
 ```
 
-- Runtime: $\Theta(...)$
+- Runtime: $\Theta(N)$
 
 ```java
 for (int x = 3; x < N * N * N; x *= 3) {
@@ -58,7 +64,7 @@ for (int x = 6; x < N; x += 6) {
 }
 ```
 
-- Runtime: $\Theta(...)$
+- Runtime: $\Theta(N^{2})$
 
 # 2 I am Speed
 
