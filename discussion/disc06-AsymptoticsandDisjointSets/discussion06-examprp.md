@@ -30,8 +30,7 @@ for (int x = 1; x < N; x *= 2) {
 }
 ```
 
-- Deriving the outer loop interation count:
-  - Express the loop using a recurrence relation:
+### Deriving the outer loop interation count using a recurrence relation:
 
 $$
 \begin{aligned}
@@ -50,6 +49,10 @@ The loop terminates when: $x_{k} >= N$
 -> $k >= log_{2}(N)$
 Because the loop terminates as soon as the inequality becomes true, therefore, we need the smallest integer k satisfying this condition
 -> Ceiling = k = $\lceil log_{2}(N) \rceil$
+The exact iteration count is: $C(N) = \lceil log_{2}(N) \rceil$
+However, asymptotic analysis does not require us preserve every detail of the exact operation count.
+We want to determine how the function grows as N becoms arbitrarily large.
+The formal definition of Big Theta is: $f(N) \in \Theta(g(N))$ if there exist positive constants c1, c2, $N_{0}$ such that: $ 0 <= c1g(N) <= f(N) <= c2g(N) $ for every $ N >= N_{0} $
 
 - Runrime: $\Theta(...)$
 
