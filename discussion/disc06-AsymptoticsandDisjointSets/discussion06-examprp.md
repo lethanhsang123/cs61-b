@@ -36,7 +36,12 @@ for (int x = 1; x < N; x *= 2) {
 $$
 \begin{aligned}
         x_{0} = 1 \\
-        x_{1} = 2x_{0} = 2
+        x_{1} = 2x_{0} = 2 \\
+        x_{2} = 2x_{1} = 2^{2} \\
+        x_{k} = 2^{k} \\
+
+The loop terminates when: x_{k} >= N
+-> 2^{k} >= N
 \end{aligned}
 $$
 
