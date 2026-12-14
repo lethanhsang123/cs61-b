@@ -30,32 +30,20 @@ for (int x = 1; x < N; x *= 2) {
 }
 ```
 
-### Deriving the outer loop interation count using a recurrence relation:
+## Establish a cost model
 
-$$
-\begin{aligned}
-        x_{0} = 1 \\
-        x_{1} = 2x_{0} = 2 \\
-        x_{2} = 2x_{1} = 2^{2} \\
-        x_{k} = 2^{k} \\
-\end{aligned}
-$$
+- A cost model specifies which operations we count when analyzing an algorithm.
+- Actual execution time depends on many factors (Hardware, OS,...), instead of measuring time in milliseconds, we select a representative operation and count how many times it executes.
+- The cost model: $C(N) = the numbers of operations$
+- For this exercise, the cost model is: $C(N) = number of println() calls$
+- Cost model: Operation selected for counting.
+- Cost function $C(N)$: Number of selected operations.
+- Runtime $T(N)$: Computational time required.
+- Order of growth: Asymptotic classification of the cost.
 
-The loop terminates when: $x_{k} >= N$
--> $2^{k} >= N$
--> $log_{2}(2^{k}) >= log_{2}(N)$
--> $klog_{2}(2) >= log_{2}(N)$
--> $k \times 1 >= log_{2}(N)$
--> $k >= log_{2}(N)$
+### Analyze the outer loop
 
-- Because the loop terminates as soon as the inequality becomes true, therefore, we need the smallest integer k satisfying this condition
-  -> Ceiling = k = $\lceil log_{2}(N) \rceil$
-- The exact iteration count is: $C(N) = \lceil log_{2}(N) \rceil$
-- However, asymptotic analysis does not require us preserve every detail of the exact operation count.
-- We want to determine how the function grows as N becoms arbitrarily large.
-- The formal definition of Big Theta is: $f(N) \in \Theta(g(N))$ if there exist positive constants c1, c2, $N_{0}$ such that: $0 <= c1g(N) <= f(N) <= c2g(N)$ for every $N >= N_{0}$
-
-- Runrime: $\Theta(...)$
+- Runtime: $\Theta(...)$
 
 ```java
 for (int x = 2; x < N; x += 2) {
