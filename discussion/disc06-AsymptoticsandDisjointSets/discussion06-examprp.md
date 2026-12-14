@@ -45,7 +45,7 @@ The loop terminates when: $x_{k} >= N$
 -> $2^{k} >= N$
 -> $log_{2}(2^{k}) >= log_{2}(N)$
 -> $klog_{2}(2) >= log_{2}(N)$
--> $k\multiply1 >= log_{2}(N)$
+-> $k \times 1 >= log_{2}(N)$
 -> $k >= log_{2}(N)$
 
 - Because the loop terminates as soon as the inequality becomes true, therefore, we need the smallest integer k satisfying this condition
